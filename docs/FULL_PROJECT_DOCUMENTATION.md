@@ -573,6 +573,36 @@ Start SQL Server locally and update:
 src/ProductCatalog.Api/appsettings.Development.json
 ```
 
+### Option A: Windows Authentication
+
+Use this when SQL Server is installed on the same Windows machine and your Windows user has access to SQL Server.
+
+Connection string:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost;Database=ProductCatalogDb;Trusted_Connection=True;TrustServerCertificate=True"
+  }
+}
+```
+
+Verify SQL Server with Windows Authentication:
+
+```powershell
+sqlcmd -S localhost -E -Q "SELECT @@SERVERNAME AS ServerName, SYSTEM_USER AS LoginName;"
+```
+
+Create database manually if needed:
+
+```powershell
+sqlcmd -S localhost -E -Q "IF DB_ID('ProductCatalogDb') IS NULL CREATE DATABASE ProductCatalogDb;"
+```
+
+### Option B: SQL Authentication
+
+Use this when connecting through a SQL login such as `sa`.
+
 Connection string:
 
 ```json
@@ -590,6 +620,21 @@ dotnet run --project src/ProductCatalog.Api/ProductCatalog.Api.csproj
 ```
 
 Then open the Swagger URL shown in the terminal.
+
+Example local Swagger URL:
+
+```text
+http://localhost:5293/swagger
+```
+
+Test login:
+
+```json
+{
+  "userName": "admin",
+  "password": "Admin@12345"
+}
+```
 
 ## 12. Development Database Initialization
 
@@ -897,4 +942,3 @@ This project satisfies the assessment expectations:
 - Docker and Docker Compose setup
 - Unit and integration tests
 - Deployment and setup documentation
-

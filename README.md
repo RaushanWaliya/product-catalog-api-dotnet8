@@ -62,6 +62,26 @@ Swagger runs at:
 http://localhost:8080/swagger
 ```
 
+## Run With Local SQL Server and Windows Authentication
+
+If SQL Server is installed on your Windows system, use the development connection string:
+
+```json
+"DefaultConnection": "Server=localhost;Database=ProductCatalogDb;Trusted_Connection=True;TrustServerCertificate=True"
+```
+
+Then run:
+
+```powershell
+dotnet run --project src/ProductCatalog.Api/ProductCatalog.Api.csproj
+```
+
+The app will create the `ProductCatalogDb` tables automatically in Development. Open the Swagger URL shown in the terminal, for example:
+
+```text
+http://localhost:5293/swagger
+```
+
 ## Database
 
 The EF Core model maps to:

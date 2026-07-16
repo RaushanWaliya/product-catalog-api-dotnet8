@@ -1,0 +1,32 @@
+@ProductCatalog.Api_HostAddress = http://localhost:8080
+@accessToken = paste-token-here
+
+### Health
+GET {{ProductCatalog.Api_HostAddress}}/health
+Accept: application/json
+
+### Login as admin
+POST {{ProductCatalog.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "userName": "admin",
+  "password": "Admin@12345"
+}
+
+### Get products
+GET {{ProductCatalog.Api_HostAddress}}/api/v1/products?pageNumber=1&pageSize=20
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+### Create product
+POST {{ProductCatalog.Api_HostAddress}}/api/v1/products
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "productName": "Keyboard",
+  "items": [
+    { "quantity": 10 }
+  ]
+}

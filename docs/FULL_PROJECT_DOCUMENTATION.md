@@ -800,7 +800,61 @@ Ports:
 | Service | Port |
 |---|---|
 | API | `8080:8080` |
-| SQL Server | `1433:1433` |
+| SQL Server | `11433:1433` |
+
+Docker SQL Server is exposed on host port `11433` so it can run independently beside a locally installed SQL Server that may already use `1433`.
+
+### Running Local SQL Server and Docker SQL Server Independently
+
+This solution supports two separate run modes.
+
+| Mode | API URL | Database Connection |
+|---|---|---|
+| Local API + Local SQL Server | `http://localhost:5293/swagger` | `Server=localhost;Database=ProductCatalogDb;Trusted_Connection=True;TrustServerCertificate=True` |
+| Docker API + Docker SQL Server | `http://localhost:8080/swagger` | `Server=sqlserver,1433;Database=ProductCatalogDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True` |
+
+The Docker SQL Server container is also available from the host machine at:
+
+```text
+localhost,11433
+```
+
+Use these credentials from SSMS or `sqlcmd`:
+
+```text
+User Id: sa
+Password: Your_password123
+```
+
+Local SQL Server Windows Authentication check:
+
+```powershell
+sqlcmd -S localhost -E -Q "SELECT @@SERVERNAME AS ServerName, SYSTEM_USER AS LoginName;"
+```
+
+Docker SQL Server check:
+
+```powershell
+sqlcmd -S localhost,11433 -U sa -P "Your_password123" -Q "SELECT @@SERVERNAME AS ServerName, SYSTEM_USER AS LoginName;"
+```
+
+Run local mode:
+
+```powershell
+dotnet run --project src/ProductCatalog.Api/ProductCatalog.Api.csproj
+```
+
+Run Docker mode:
+
+```powershell
+docker compose up --build
+```
+
+Stop Docker mode:
+
+```powershell
+docker compose down
+```
 
 ## 19. GitHub Submission Process
 

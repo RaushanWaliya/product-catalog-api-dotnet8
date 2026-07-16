@@ -82,6 +82,38 @@ The app will create the `ProductCatalogDb` tables automatically in Development. 
 http://localhost:5293/swagger
 ```
 
+## Run Local SQL Server and Docker SQL Server Independently
+
+This repo supports both flows:
+
+| Flow | API URL | SQL Server |
+|---|---|---|
+| Local Windows Auth | `http://localhost:5293/swagger` | Local SQL Server: `localhost` |
+| Docker Compose | `http://localhost:8080/swagger` | Docker SQL Server: host port `11433`, container port `1433` |
+
+Docker SQL Server is mapped to `localhost,11433` so it does not conflict with your local SQL Server.
+
+Run local API with local SQL Server:
+
+```powershell
+dotnet run --project src/ProductCatalog.Api/ProductCatalog.Api.csproj
+```
+
+Run Docker API with Docker SQL Server:
+
+```powershell
+docker compose up --build
+```
+
+Optional: connect to Docker SQL Server from SSMS/sqlcmd:
+
+```text
+Server: localhost,11433
+Authentication: SQL Server Authentication
+User: sa
+Password: Your_password123
+```
+
 ## Database
 
 The EF Core model maps to:

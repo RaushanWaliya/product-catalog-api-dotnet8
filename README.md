@@ -10,6 +10,12 @@ RESTful backend API for Products CRUD using .NET 8, ASP.NET Core Web API, SQL Se
 - `ProductCatalog.Infrastructure`: EF Core `ApplicationDbContext`, repository pattern, unit of work, JWT token generation, current-user service.
 - `tests`: application unit tests and API integration test scaffolding.
 
+For complete from-scratch setup, folder-wise explanation, API examples, Docker flow, testing, GitHub submission, and assessment notes, see:
+
+```text
+docs/FULL_PROJECT_DOCUMENTATION.md
+```
+
 ## Main Endpoints
 
 - `POST /api/v1/auth/login`

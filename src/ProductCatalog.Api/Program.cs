@@ -16,6 +16,8 @@ builder.Services
 
 var app = builder.Build();
 
+await app.Services.EnsureDatabaseCreatedAsync(app.Environment);
+
 app.UseSerilogRequestLogging();
 app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseMiddleware<ErrorHandlingMiddleware>();
